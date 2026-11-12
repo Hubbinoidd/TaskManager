@@ -21,9 +21,10 @@ public class TaskManager {
     }
 
     public void removeTask(int index){
-        if(index >= 0 && index < tasks.size()) {
-            tasks.remove(index);
+        if(index < 0 || index >= tasks.size()) {
+            throw new IndexOutOfBoundsException("Invalid task index");
         }
+        tasks.remove(index);
     }
 
     public Task findTask(String title){
@@ -54,10 +55,11 @@ public class TaskManager {
     }
 
     public void completeTask(String title){
-        Task taskToRemove = findTask(title);
-        if(taskToRemove != null){
-            taskToRemove.markCompleted();
+        Task taskToComplete = findTask(title);
+        if(taskToComplete == null){
+            throw new IllegalArgumentException("Task not found: " + title);
         }
+        taskToComplete.markCompleted();
     }
 
     public ArrayList<Task> getCompletedTasks(){
@@ -80,34 +82,46 @@ public class TaskManager {
         return incompletedTasks;
     }
 
+    public ArrayList<Task> getOverdueTasks(){
+        ArrayList<Task> overdueTasks = new ArrayList<>();
+        for(Task task : tasks){
+            if(task.getDueDate().isBefore(LocalDate.now()) && !task.isCompleted()){
+                overdueTasks.add(task);
+            }
+        }
+        return overdueTasks;
+    }
+
     public void updateTaskPriority(String title, int newPriority){
         Task taskToUpdate = findTask(title);
-        if(taskToUpdate != null) {
-            taskToUpdate.setPriorityLevel(newPriority);
+        if(taskToUpdate == null) {
+            throw new IllegalArgumentException("Task not found: " + title);
         }
+        taskToUpdate.setPriorityLevel(newPriority);
     }
 
     public void updateTaskDueDate(String title, LocalDate newDate){
         Task taskToUpdate = findTask(title);
-        if(taskToUpdate != null){
-            taskToUpdate.setDueDate(newDate);
+        if(taskToUpdate == null){
+            throw new IllegalArgumentException("Task not found: " + title);
         }
-
+        taskToUpdate.setDueDate(newDate);
     }
 
     public void updateTaskTitle(String title, String newTitle){
         Task taskToUpdate = findTask(title);
-        if(taskToUpdate != null){
-            taskToUpdate.setTaskTitle(newTitle);
+        if(taskToUpdate == null){
+            throw new IllegalArgumentException("Task not found: " + title);
         }
+        taskToUpdate.setTaskTitle(newTitle);
     }
 
     public void updateTaskDescription(String title, String newDescription){
         Task taskToUpdate = findTask(title);
-        if(taskToUpdate != null){
-            taskToUpdate.setTaskDescription(newDescription);
+        if(taskToUpdate == null){
+            throw new IllegalArgumentException("Task not found: " + title);
         }
+        taskToUpdate.setTaskDescription(newDescription);
     }
-
 
 }

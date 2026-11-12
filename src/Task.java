@@ -10,9 +10,9 @@ public class Task {
     public Task(String taskTitle, String taskDescription
             , LocalDate dueDate, int priorityLevel) {
 
-        this.taskTitle = taskTitle;
-        this.taskDescription = taskDescription;
-        this.dueDate = dueDate;
+        setTaskTitle(taskTitle);
+        setTaskDescription(taskDescription);
+        setDueDate(dueDate);
         setPriorityLevel(priorityLevel);
         this.completionStatus = false;
     }
@@ -38,14 +38,25 @@ public class Task {
     }
 
     public void setTaskTitle(String taskTitle){
+        if(taskTitle == null || taskTitle.isBlank()){
+            throw new IllegalArgumentException("Task title cannot be empty");
+        }
+
         this.taskTitle = taskTitle;
     }
 
     public void setTaskDescription(String taskDescription){
+        if(taskDescription == null || taskDescription.isBlank()){
+            throw new IllegalArgumentException("Task description cannot be empty");
+        }
+
         this.taskDescription = taskDescription;
     }
 
     public void setDueDate(LocalDate dueDate){
+        if(dueDate == null){
+            throw new IllegalArgumentException("Due date cannot be null");
+        }
         this.dueDate = dueDate;
     }
 
